@@ -140,8 +140,12 @@ else:
 
     # KPI cards
     latest = df.iloc[-1]
+    #adding avg monthly employment calculation code 
+    avg_employment = pd.to_numeric(
+    latest[["Mo 1 Employment", "Mo 2 Employment", "Mo 3 Employment"]],
+    errors="coerce").mean(skipna=False)
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Avg Monthly Employment", f"{int(latest['Mo 3 Employment']):,}" if latest['Mo 3 Employment'] != '' else "—")
+    col1.metric("Avg Monthly Employment", f"{avg_employment:,.0f}" if pd.notna(avg_employment) else "—")
     col2.metric("Establishments", f"{int(latest['Establishments']):,}" if latest['Establishments'] != '' else "—")
     col3.metric("Total Quarterly Wages", f"${int(latest['Total Quarterly Wages'])/1e6:.2f}M" if latest['Total Quarterly Wages'] != '' else "—")
     col4.metric("Avg Weekly Wage", f"${int(latest['Avg Weekly Wage']):,}" if latest['Avg Weekly Wage'] != '' else "—")
