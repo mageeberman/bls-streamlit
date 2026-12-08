@@ -88,7 +88,7 @@ industry_labels = [i["label"] for i in INDUSTRIES]
 selected_industry_label = st.sidebar.selectbox("Industry (NAICS)", industry_labels)
 selected_industry = next(i for i in INDUSTRIES if i["label"] == selected_industry_label)
 
-year_options = ["All"] + list(range(2024, 2009, -1))
+year_options = ["All"] + list(range(2026, 2009, -1))
 selected_year = st.sidebar.selectbox("Year", year_options)
 
 quarter_options = ["All", "Q1", "Q2", "Q3", "Q4"]
@@ -98,7 +98,7 @@ selected_quarter = st.sidebar.selectbox("Quarter", quarter_options)
 def fetch_data(fips, industry_code):
     results = []
     code = industry_code.replace("-", "_")
-    for year in range(2010, 2026):
+    for year in range(2010, 2027):
         for quarter in range(1, 5):
             url = f"https://data.bls.gov/cew/data/api/{year}/{quarter}/industry/{code}.csv"
             try:
