@@ -24,6 +24,7 @@ AREAS = [
     {"label": "Oklahoma (state)", "fips": "40000"},
     {"label": "Nebraska (state)", "fips": "31000"},
     {"label": "Arizona (state)", "fips": "04000"},
+    {"label": "New Jersey (state)", "fips": "34000"},
     {"label": "Bergen County, NJ", "fips": "34003"},
     {"label": "Burlington County, NJ", "fips": "34005"},
     {"label": "Camden County, NJ", "fips": "34007"},
