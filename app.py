@@ -48,6 +48,7 @@ AREAS = [
     {"label": "Boulder County, CO", "fips": "08013"},
     {"label": "Denver County, CO", "fips": "08031"},
     {"label": "Coconino County, AZ", "fips": "04005"},
+    {"label": "Erie County, PA", "fips": "42049"},
     {"label": "US TOTAL", "fips": "US000"},
 ]
 
